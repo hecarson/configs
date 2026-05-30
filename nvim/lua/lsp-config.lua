@@ -12,11 +12,6 @@ require("blink.cmp").setup({
     signature = { enabled = true, window = { show_documentation = true } },
 })
 
-vim.lsp.enable("pyright")
-vim.lsp.enable("clangd")
-vim.lsp.enable("jdtls")
-vim.lsp.enable("html")
-vim.lsp.enable("cssls")
-vim.lsp.enable("ts_ls")
-vim.lsp.enable("texlab")
-vim.lsp.enable("roslyn_ls")
+vim.lsp.enable({
+    "pyright", "clangd", "jdtls", "html", "cssls", "ts_ls", "texlab", "roslyn_ls"
+})

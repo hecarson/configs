@@ -1,8 +1,8 @@
 -- https://github.com/nvim-treesitter/nvim-treesitter
 
 require("nvim-treesitter").install({
-    "c", "lua", "vim", "vimdoc", "query", "asm", "cpp", "latex", "python",
-    "javascript", "typescript",
+    "c", "cpp", "lua", "vim", "vimdoc", "query", "asm", "latex", "python",
+    "javascript", "typescript", "asm", "c_sharp"
 })
 
 vim.api.nvim_create_autocmd(
@@ -10,10 +10,11 @@ vim.api.nvim_create_autocmd(
     {
         pattern = {
             "c", "cpp", "lua", "vim", "asm", "latex", "python", "javascript", "typescript",
-            "typescriptreact"
+            "typescriptreact", "asm", "cs"
         },
         callback = function()
             vim.treesitter.start()
+            vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         end,
     }
 )

@@ -12,8 +12,11 @@ vim.api.nvim_create_autocmd(
             "c", "cpp", "lua", "vim", "asm", "latex", "python", "javascript", "typescript",
             "typescriptreact", "asm", "cs"
         },
-        callback = function()
+        callback = function(opts)
             vim.treesitter.start()
+            if opts.match == "cs" then
+                return
+            end
             vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
         end,
     }
